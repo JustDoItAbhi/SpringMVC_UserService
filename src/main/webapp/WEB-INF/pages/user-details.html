@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">User Details</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 5px; }
+        h1 { color: #333; border-bottom: 2px solid #4CAF50; padding-bottom: 10px; }
+        .detail-row { margin: 15px 0; padding: 10px; background: #f9f9f9; border-radius: 3px; }
+        .label { font-weight: bold; color: #555; width: 100px; display: inline-block; }
+        .value { color: #333; }
+        .btn-back { background: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 3px; display: inline-block; margin-top: 20px; }
+        .btn-edit { background: #ffc107; color: black; padding: 10px 20px; text-decoration: none; border-radius: 3px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${pageTitle}">User Details</h1>
+
+    <div class="detail-row">
+        <span class="label">ID:</span>
+        <span class="value" th:text="${user.id}">1</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Name:</span>
+        <span class="value" th:text="${user.name}">John Doe</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="label">Email:</span>
+        <span class="value" th:text="${user.email}">john@email.com</span>
+    </div>
+
+    <div>
+        <a href="/web/home" class="btn-back">← Back to List</a>
+        <a th:href="@{/web/user/edit/{id}(id=${user.id})}" class="btn-edit">✏️ Edit</a>
+    </div>
+</div>
+</body>
+</html>
